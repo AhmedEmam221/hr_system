@@ -27,6 +27,20 @@
                     Dashboard
                 </a>
             </li>
+            @can('viewAny', \App\Models\User::class)
+            <li class="nav-item mb-2">
+                <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
+                    Users
+                </a>
+            </li>
+            @endcan
+            @can('viewAny', \App\Models\Track::class)
+            <li class="nav-item mb-2">
+                <a class="nav-link {{ request()->routeIs('tracks.*') ? 'active' : '' }}" href="{{ route('tracks.index') }}">
+                    Tracks
+                </a>
+            </li>
+            @endcan
         </ul>
         <div class="p-3 mt-auto">
             <a class="nav-link d-flex align-items-center text-muted" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

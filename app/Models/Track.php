@@ -81,4 +81,40 @@ class Track extends Model
             ->unique('id')
             ->values();
     }
+
+    /**
+     * Scope tracks accessible by the given user.
+     *
+     * Leadership and manage_tracks users see all tracks. Scoped users only
+     * see tracks they are assigned to via staff assignment or membership.
+     *
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeAccessibleBy($query, User $actingUser)
+    {
+        if ($actingUser->hasAnyRole([
+            'bod',
+            'campus_director',
+            'vice_campus_director',
+        ])) {
+            return $query;
+        }
+
+        if ($actingUser->hasPermissionTo('manage_tracks')) {
+            return $query;
+        }
+
+        $trackIds = $actingUser->trackStaffAssignments
+            ->pluck('track_id')
+            ->merge($actingUser->tracks->pluck('id'))
+            ->unique()
+            ->values()
+            ->all();
+
+        if (empty($trackIds)) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        return $query->whereIn('id', $trackIds);
+    }
 }

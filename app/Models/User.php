@@ -134,4 +134,42 @@ class User extends Authenticatable
     {
         return $this->getRoleNames()->all();
     }
+
+    /**
+     * Scope users accessible by the given user.
+     *
+     * Leadership sees all users. Users with manage_users see all users.
+     * Scoped users only see users who share at least one authorized track.
+     *
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeAccessibleBy($query, User $actingUser)
+    {
+        if ($actingUser->hasAnyRole([
+            'bod',
+            'campus_director',
+            'vice_campus_director',
+        ])) {
+            return $query;
+        }
+
+        if ($actingUser->hasPermissionTo('manage_users')) {
+            return $query;
+        }
+
+        $trackIds = $actingUser->trackStaffAssignments
+            ->pluck('track_id')
+            ->merge($actingUser->tracks->pluck('id'))
+            ->unique()
+            ->values()
+            ->all();
+
+        if (empty($trackIds)) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        return $query->whereHas('trackMemberships', function ($q) use ($trackIds) {
+            $q->whereIn('track_id', $trackIds);
+        });
+    }
 }

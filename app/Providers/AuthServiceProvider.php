@@ -2,6 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\Track;
+use App\Models\TrackMembership;
+use App\Models\TrackStaffAssignment;
+use App\Models\User;
+use App\Policies\TrackMembershipPolicy;
+use App\Policies\TrackPolicy;
+use App\Policies\TrackStaffAssignmentPolicy;
+use App\Policies\UserPolicy;
+use App\Services\AuthorizationService;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -13,7 +22,10 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        // 'App\Models\Model' => 'App\Policies\ModelPolicy',
+        User::class => UserPolicy::class,
+        Track::class => TrackPolicy::class,
+        TrackMembership::class => TrackMembershipPolicy::class,
+        TrackStaffAssignment::class => TrackStaffAssignmentPolicy::class,
     ];
 
     /**
@@ -25,6 +37,20 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        // Bind the centralized authorization service as a singleton so that
+        // policies, controllers, and query scopes share one source of truth.
+        $this->app->singleton(AuthorizationService::class, function ($app) {
+            return new AuthorizationService();
+        });
+
+        // Gate for checking whether a user can access a specific track.
+        Gate::define('access-track', function (User $user, Track $track) {
+            return app(AuthorizationService::class)->canAccessTrack($user, $track);
+        });
+
+        // Gate for checking whether a user can manage staff on a track.
+        Gate::define('manage-track-staff', function (User $user, Track $track) {
+            return app(AuthorizationService::class)->canManageTrackStaff($user, $track);
+        });
     }
 }
