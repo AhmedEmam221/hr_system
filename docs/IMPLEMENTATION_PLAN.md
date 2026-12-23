@@ -98,7 +98,7 @@ Permissions (non-exhaustive): view_dashboard, manage_users, assign_roles, manage
 ## 7. Implementation Phases
 
 - **Phase 1 - Foundation:** DB config, auth (login/register/logout/password reset), User model, Spatie roles/permissions, Track model + assignments, seeders/factories, initial tests. **DONE** — 18 tests, 100 assertions, all passing.
-- **Phase 2 - Authorization:** Policies, track-level query scopes, user/track administration UI, role-based navigation, authorization tests per role. (Next)
+- **Phase 2 - Authorization:** Policies, track-level query scopes, user/track administration UI, role-based navigation, authorization tests per role. **DONE** — 37 tests total, all passing.
 - **Phase 3 - Attendance:** Sessions, attendance records, corrections + history, reports, tests.
 - **Phase 4 - Adjustments & Disciplinary Workflows:** Bonuses/minuses, warning requests/records, termination requests + approval processing, audit history, workflow tests.
 - **Phase 5 - Meetings & Notifications:** Meeting scheduling, attendees, reminders, approval notifications.
