@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\SessionsController;
 use App\Http\Controllers\Admin\TrackAssignmentController;
 use App\Http\Controllers\Admin\TrackController;
 use App\Http\Controllers\Admin\UserController;
@@ -70,4 +71,18 @@ Route::middleware(['auth', 'user.active'])->group(function () {
     Route::get('/tracks/{track}/staff', [TrackAssignmentController::class, 'staff'])->name('tracks.staff');
     Route::post('/tracks/{track}/staff', [TrackAssignmentController::class, 'attachStaff'])->name('tracks.staff.attach');
     Route::delete('/tracks/{track}/staff/{assignment}', [TrackAssignmentController::class, 'detachStaff'])->name('tracks.staff.detach');
+
+    // Session administration
+    Route::get('/sessions', [SessionsController::class, 'index'])->name('sessions.index');
+    Route::get('/sessions/create', [SessionsController::class, 'create'])->name('sessions.create');
+    Route::post('/sessions', [SessionsController::class, 'store'])->name('sessions.store');
+    Route::get('/sessions/{session}', [SessionsController::class, 'show'])->name('sessions.show');
+    Route::get('/sessions/{session}/edit', [SessionsController::class, 'edit'])->name('sessions.edit');
+    Route::put('/sessions/{session}', [SessionsController::class, 'update'])->name('sessions.update');
+    Route::delete('/sessions/{session}', [SessionsController::class, 'destroy'])->name('sessions.destroy');
+
+    // Attendance
+    Route::get('/sessions/{session}/attendance', [SessionsController::class, 'attendance'])->name('sessions.attendance');
+    Route::post('/sessions/{session}/attendance', [SessionsController::class, 'storeAttendance'])->name('sessions.attendance.store');
+    Route::patch('/sessions/{session}/attendance/{attendance}', [SessionsController::class, 'updateAttendance'])->name('sessions.attendance.update');
 });

@@ -2,10 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\Attendance;
+use App\Models\Session;
 use App\Models\Track;
 use App\Models\TrackMembership;
 use App\Models\TrackStaffAssignment;
 use App\Models\User;
+use App\Policies\AttendancePolicy;
+use App\Policies\SessionPolicy;
 use App\Policies\TrackMembershipPolicy;
 use App\Policies\TrackPolicy;
 use App\Policies\TrackStaffAssignmentPolicy;
@@ -26,6 +30,8 @@ class AuthServiceProvider extends ServiceProvider
         Track::class => TrackPolicy::class,
         TrackMembership::class => TrackMembershipPolicy::class,
         TrackStaffAssignment::class => TrackStaffAssignmentPolicy::class,
+        Session::class => SessionPolicy::class,
+        Attendance::class => AttendancePolicy::class,
     ];
 
     /**
@@ -51,6 +57,11 @@ class AuthServiceProvider extends ServiceProvider
         // Gate for checking whether a user can manage staff on a track.
         Gate::define('manage-track-staff', function (User $user, Track $track) {
             return app(AuthorizationService::class)->canManageTrackStaff($user, $track);
+        });
+
+        // Gate for checking whether a user can record attendance for a session.
+        Gate::define('record-session-attendance', function (User $user, Session $session) {
+            return app(AuthorizationService::class)->canRecordAttendance($user, $session->track);
         });
     }
 }
