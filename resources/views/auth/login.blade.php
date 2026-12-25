@@ -1,11 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', ' | Login')
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <div class="card shadow-sm">
+<div class="card shadow-sm auth-card">
             <div class="card-header bg-white py-4">
                 <h4 class="card-title fw-bold mb-0">Sign in</h4>
             </div>
@@ -64,6 +62,4 @@
                 </form>
             </div>
         </div>
-    </div>
-</div>
 @endsection

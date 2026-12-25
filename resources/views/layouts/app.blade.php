@@ -9,6 +9,8 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
           crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet"
+          crossorigin="anonymous">
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
@@ -16,28 +18,35 @@
 
 <div class="wrapper d-flex min-vh-100">
 
+    <!-- Mobile sidebar toggle (only visible on small screens) -->
+    <button class="btn btn-primary d-md-none position-fixed" style="top: 1rem; left: 1rem; z-index: 1050;"
+            onclick="toggleSidebar()">
+        <i class="bi bi-list"></i> Menu
+    </button>
+
     <!-- Sidebar navigation -->
     <nav id="sidebar" class="sidebar">
-        <div class="sidebar-brand p-3">
+        <div class="sidebar-brand p-3 d-flex justify-content-between align-items-center">
             <span class="fw-bold">{{ config('app.name', 'HR Management System') }}</span>
+            <button class="btn-close btn-close-white d-md-none" onclick="toggleSidebar()"></button>
         </div>
         <ul class="nav flex-column p-3 small">
             <li class="nav-item mb-2">
                 <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">
-                    Dashboard
+                    <i class="bi bi-house me-2"></i> Dashboard
                 </a>
             </li>
             @can('viewAny', \App\Models\User::class)
             <li class="nav-item mb-2">
                 <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
-                    Users
+                    <i class="bi bi-people me-2"></i> Users
                 </a>
             </li>
             @endcan
             @can('viewAny', \App\Models\Track::class)
             <li class="nav-item mb-2">
                 <a class="nav-link {{ request()->routeIs('tracks.*') ? 'active' : '' }}" href="{{ route('tracks.index') }}">
-                    Tracks
+                    <i class="bi bi-layout-sidebar me-2"></i> Tracks
                 </a>
             </li>
             @endcan
@@ -62,7 +71,7 @@
                 @auth
                 <div class="dropdown">
                     <a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#" id="userMenu" data-bs-toggle="dropdown">
-                        <span class="me-2">{{ auth()->user()->name }}</span>
+                        <span class="me-2 d-none d-md-inline">{{ auth()->user()->name }}</span>
                         <span class="badge bg-secondary">{{ auth()->user()->roleNames()[0] ?? 'User' }}</span>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
@@ -101,6 +110,22 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
         crossorigin="anonymous"></script>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('sidebar-open');
+    }
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function (event) {
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.querySelector('.d-md-none');
+        if (sidebar && sidebar.classList.contains('sidebar-open') &&
+            !sidebar.contains(event.target) && !toggleBtn.contains(event.target)) {
+            sidebar.classList.remove('sidebar-open');
+        }
+    });
+</script>
 @stack('scripts')
 </body>
 </html>
