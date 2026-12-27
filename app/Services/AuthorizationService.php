@@ -279,6 +279,22 @@ class AuthorizationService
     }
 
     /**
+     * Determine whether the user can manage meeting attendees.
+     */
+    public function canManageMeetingAttendees(User $user, ?Track $track = null): bool
+    {
+        if ($this->isLeadership($user)) {
+            return true;
+        }
+
+        if ($user->hasPermissionTo('manage_meetings')) {
+            return $track === null || $this->canAccessTrack($user, $track);
+        }
+
+        return false;
+    }
+
+    /**
      * Determine whether the user can view audit logs.
      */
     public function canViewAuditLogs(User $user): bool

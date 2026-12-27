@@ -70,23 +70,28 @@ class PermissionSeeder extends Seeder
         'vice_campus_director' => self::ALL,
         'technical_high_board' => [
             'view_dashboard', 'view_sessions', 'manage_sessions', 'record_attendance',
-            'manage_adjustments', 'manage_warnings', 'submit_termination_request', 'export_reports',
+            'manage_adjustments', 'manage_warnings', 'submit_termination_request',
+            'manage_meetings', 'export_reports',
         ],
         'operational_high_board' => [
             'view_dashboard', 'view_sessions', 'manage_sessions', 'record_attendance',
-            'manage_adjustments', 'manage_warnings', 'submit_termination_request', 'export_reports',
+            'manage_adjustments', 'manage_warnings', 'submit_termination_request',
+            'manage_meetings', 'export_reports',
         ],
         'technical_board' => [
             'view_dashboard', 'view_sessions', 'manage_sessions', 'record_attendance',
             'manage_adjustments', 'manage_warnings', 'submit_termination_request',
+            'manage_meetings',
         ],
         'operational_board_manager' => [
             'view_dashboard', 'view_sessions', 'manage_sessions', 'record_attendance',
             'manage_adjustments', 'manage_warnings', 'submit_termination_request',
+            'manage_meetings',
         ],
         'operational_board_vice_manager' => [
             'view_dashboard', 'view_sessions', 'manage_sessions', 'record_attendance',
             'manage_adjustments', 'manage_warnings', 'submit_termination_request',
+            'manage_meetings',
         ],
         'hr_manager' => [
             'view_dashboard', 'manage_users', 'assign_track_members', 'assign_hr_members',

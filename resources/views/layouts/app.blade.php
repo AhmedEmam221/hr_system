@@ -85,6 +85,13 @@
                 </a>
             </li>
             @endcan
+            @can('viewAny', \App\Models\Meeting::class)
+            <li class="nav-item mb-2">
+                <a class="nav-link {{ request()->routeIs('meetings.*') ? 'active' : '' }}" href="{{ route('meetings.index') }}">
+                    <i class="bi bi-calendar me-2"></i> Meetings
+                </a>
+            </li>
+            @endcan
         </ul>
         <div class="p-3 mt-auto">
             <a class="nav-link d-flex align-items-center text-muted" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Models\Attendance;
 use App\Models\AuditLog;
 use App\Models\MemberAdjustment;
+use App\Models\Meeting;
+use App\Models\MeetingAttendee;
 use App\Models\Session;
 use App\Models\TerminationRequest;
 use App\Models\Track;
@@ -16,6 +18,8 @@ use App\Models\WarningRequest;
 use App\Policies\AttendancePolicy;
 use App\Policies\AuditLogPolicy;
 use App\Policies\MemberAdjustmentPolicy;
+use App\Policies\MeetingAttendeePolicy;
+use App\Policies\MeetingPolicy;
 use App\Policies\SessionPolicy;
 use App\Policies\TerminationRequestPolicy;
 use App\Policies\TrackMembershipPolicy;
@@ -47,6 +51,8 @@ class AuthServiceProvider extends ServiceProvider
         Warning::class => WarningPolicy::class,
         TerminationRequest::class => TerminationRequestPolicy::class,
         AuditLog::class => AuditLogPolicy::class,
+        Meeting::class => MeetingPolicy::class,
+        MeetingAttendee::class => MeetingAttendeePolicy::class,
     ];
 
     /**
@@ -77,6 +83,11 @@ class AuthServiceProvider extends ServiceProvider
         // Gate for checking whether a user can record attendance for a session.
         Gate::define('record-session-attendance', function (User $user, Session $session) {
             return app(AuthorizationService::class)->canRecordAttendance($user, $session->track);
+        });
+
+        // Gate for checking whether a user can manage a meeting.
+        Gate::define('manage-meeting', function (User $user, Meeting $meeting) {
+            return app(AuthorizationService::class)->canManageMeetings($user, $meeting->track);
         });
     }
 }

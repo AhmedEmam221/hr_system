@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdjustmentsController;
 use App\Http\Controllers\Admin\AuditLogsController;
+use App\Http\Controllers\Admin\MeetingsController;
 use App\Http\Controllers\Admin\SessionsController;
 use App\Http\Controllers\Admin\TerminationRequestsController;
 use App\Http\Controllers\Admin\TrackAssignmentController;
@@ -121,4 +122,18 @@ Route::middleware(['auth', 'user.active'])->group(function () {
     // Audit logs
     Route::get('/audit-logs', [AuditLogsController::class, 'index'])->name('audit_logs.index');
     Route::get('/audit-logs/{audit_log}', [AuditLogsController::class, 'show'])->name('audit_logs.show');
+
+    // Meeting management
+    Route::get('/meetings', [MeetingsController::class, 'index'])->name('meetings.index');
+    Route::get('/meetings/create', [MeetingsController::class, 'create'])->name('meetings.create');
+    Route::post('/meetings', [MeetingsController::class, 'store'])->name('meetings.store');
+    Route::get('/meetings/{meeting}', [MeetingsController::class, 'show'])->name('meetings.show');
+    Route::get('/meetings/{meeting}/edit', [MeetingsController::class, 'edit'])->name('meetings.edit');
+    Route::put('/meetings/{meeting}', [MeetingsController::class, 'update'])->name('meetings.update');
+    Route::delete('/meetings/{meeting}', [MeetingsController::class, 'destroy'])->name('meetings.destroy');
+
+    // Meeting attendees
+    Route::post('/meetings/{meeting}/attendees', [MeetingsController::class, 'addAttendee'])->name('meetings.attendees.store');
+    Route::patch('/meetings/{meeting}/attendees/{attendee}', [MeetingsController::class, 'updateAttendee'])->name('meetings.attendees.update');
+    Route::delete('/meetings/{meeting}/attendees/{attendee}', [MeetingsController::class, 'removeAttendee'])->name('meetings.attendees.destroy');
 });
