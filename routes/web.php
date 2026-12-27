@@ -1,9 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin\AdjustmentsController;
+use App\Http\Controllers\Admin\AuditLogsController;
 use App\Http\Controllers\Admin\SessionsController;
+use App\Http\Controllers\Admin\TerminationRequestsController;
 use App\Http\Controllers\Admin\TrackAssignmentController;
 use App\Http\Controllers\Admin\TrackController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WarningRequestsController;
+use App\Http\Controllers\Admin\WarningsController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -85,4 +90,35 @@ Route::middleware(['auth', 'user.active'])->group(function () {
     Route::get('/sessions/{session}/attendance', [SessionsController::class, 'attendance'])->name('sessions.attendance');
     Route::post('/sessions/{session}/attendance', [SessionsController::class, 'storeAttendance'])->name('sessions.attendance.store');
     Route::patch('/sessions/{session}/attendance/{attendance}', [SessionsController::class, 'updateAttendance'])->name('sessions.attendance.update');
+
+    // Adjustments (bonuses and minuses)
+    Route::get('/adjustments', [AdjustmentsController::class, 'index'])->name('adjustments.index');
+    Route::get('/adjustments/create', [AdjustmentsController::class, 'create'])->name('adjustments.create');
+    Route::post('/adjustments', [AdjustmentsController::class, 'store'])->name('adjustments.store');
+    Route::get('/adjustments/member/{user}', [AdjustmentsController::class, 'memberHistory'])->name('adjustments.member_history');
+    Route::patch('/adjustments/{adjustment}/reverse', [AdjustmentsController::class, 'reverse'])->name('adjustments.reverse');
+
+    // Warning requests
+    Route::get('/warning-requests', [WarningRequestsController::class, 'index'])->name('warning_requests.index');
+    Route::get('/warning-requests/create', [WarningRequestsController::class, 'create'])->name('warning_requests.create');
+    Route::post('/warning-requests', [WarningRequestsController::class, 'store'])->name('warning_requests.store');
+    Route::get('/warning-requests/{warning_request}', [WarningRequestsController::class, 'show'])->name('warning_requests.show');
+    Route::patch('/warning-requests/{warning_request}/review', [WarningRequestsController::class, 'review'])->name('warning_requests.review');
+    Route::patch('/warning-requests/{warning_request}/cancel', [WarningRequestsController::class, 'cancel'])->name('warning_requests.cancel');
+
+    // Warnings
+    Route::get('/warnings', [WarningsController::class, 'index'])->name('warnings.index');
+    Route::get('/warnings/{warning}', [WarningsController::class, 'show'])->name('warnings.show');
+
+    // Termination requests
+    Route::get('/termination-requests', [TerminationRequestsController::class, 'index'])->name('termination_requests.index');
+    Route::get('/termination-requests/create', [TerminationRequestsController::class, 'create'])->name('termination_requests.create');
+    Route::post('/termination-requests', [TerminationRequestsController::class, 'store'])->name('termination_requests.store');
+    Route::get('/termination-requests/{termination_request}', [TerminationRequestsController::class, 'show'])->name('termination_requests.show');
+    Route::patch('/termination-requests/{termination_request}/review', [TerminationRequestsController::class, 'review'])->name('termination_requests.review');
+    Route::patch('/termination-requests/{termination_request}/cancel', [TerminationRequestsController::class, 'cancel'])->name('termination_requests.cancel');
+
+    // Audit logs
+    Route::get('/audit-logs', [AuditLogsController::class, 'index'])->name('audit_logs.index');
+    Route::get('/audit-logs/{audit_log}', [AuditLogsController::class, 'show'])->name('audit_logs.show');
 });

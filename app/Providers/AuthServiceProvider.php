@@ -3,17 +3,27 @@
 namespace App\Providers;
 
 use App\Models\Attendance;
+use App\Models\AuditLog;
+use App\Models\MemberAdjustment;
 use App\Models\Session;
+use App\Models\TerminationRequest;
 use App\Models\Track;
 use App\Models\TrackMembership;
 use App\Models\TrackStaffAssignment;
 use App\Models\User;
+use App\Models\Warning;
+use App\Models\WarningRequest;
 use App\Policies\AttendancePolicy;
+use App\Policies\AuditLogPolicy;
+use App\Policies\MemberAdjustmentPolicy;
 use App\Policies\SessionPolicy;
+use App\Policies\TerminationRequestPolicy;
 use App\Policies\TrackMembershipPolicy;
 use App\Policies\TrackPolicy;
 use App\Policies\TrackStaffAssignmentPolicy;
 use App\Policies\UserPolicy;
+use App\Policies\WarningPolicy;
+use App\Policies\WarningRequestPolicy;
 use App\Services\AuthorizationService;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
@@ -32,6 +42,11 @@ class AuthServiceProvider extends ServiceProvider
         TrackStaffAssignment::class => TrackStaffAssignmentPolicy::class,
         Session::class => SessionPolicy::class,
         Attendance::class => AttendancePolicy::class,
+        MemberAdjustment::class => MemberAdjustmentPolicy::class,
+        WarningRequest::class => WarningRequestPolicy::class,
+        Warning::class => WarningPolicy::class,
+        TerminationRequest::class => TerminationRequestPolicy::class,
+        AuditLog::class => AuditLogPolicy::class,
     ];
 
     /**

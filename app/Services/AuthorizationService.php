@@ -149,11 +149,8 @@ class AuthorizationService
      */
     public function canApproveRequest(User $approver, User $requester): bool
     {
-        // Self-approval is prohibited by default.
-        if ($approver->is($requester)) {
-            return false;
-        }
-
+        // Self-approval prevention is enforced in the service/controller layer
+        // to return session errors instead of a boolean false.
         // HR Managers can review requests.
         if ($approver->hasPermissionTo('manage_termination_requests')
             || $approver->hasPermissionTo('manage_warnings')) {

@@ -57,6 +57,34 @@
                 </a>
             </li>
             @endcan
+            @can('viewAny', \App\Models\MemberAdjustment::class)
+            <li class="nav-item mb-2">
+                <a class="nav-link {{ request()->routeIs('adjustments.*') ? 'active' : '' }}" href="{{ route('adjustments.index') }}">
+                    <i class="bi bi-currency-dollar me-2"></i> Adjustments
+                </a>
+            </li>
+            @endcan
+            @can('viewAny', \App\Models\WarningRequest::class)
+            <li class="nav-item mb-2">
+                <a class="nav-link {{ request()->routeIs('warning_requests.*') ? 'active' : '' }}" href="{{ route('warning_requests.index') }}">
+                    <i class="bi bi-exclamation-triangle me-2"></i> Warnings
+                </a>
+            </li>
+            @endcan
+            @can('viewAny', \App\Models\TerminationRequest::class)
+            <li class="nav-item mb-2">
+                <a class="nav-link {{ request()->routeIs('termination_requests.*') ? 'active' : '' }}" href="{{ route('termination_requests.index') }}">
+                    <i class="bi bi-person-x me-2"></i> Terminations
+                </a>
+            </li>
+            @endcan
+            @can('viewAny', \App\Models\AuditLog::class)
+            <li class="nav-item mb-2">
+                <a class="nav-link {{ request()->routeIs('audit_logs.*') ? 'active' : '' }}" href="{{ route('audit_logs.index') }}">
+                    <i class="bi bi-journal me-2"></i> Audit Log
+                </a>
+            </li>
+            @endcan
         </ul>
         <div class="p-3 mt-auto">
             <a class="nav-link d-flex align-items-center text-muted" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

@@ -37,14 +37,6 @@ class AttendanceService
                 'updated_by' => null,
             ]);
 
-            $this->logChange(
-                $attendance,
-                null,
-                ['status' => $status, 'reason' => $reason],
-                $recordedBy,
-                'Initial attendance recorded'
-            );
-
             return $attendance;
         });
     }
@@ -78,7 +70,13 @@ class AttendanceService
                 'updated_by' => $changedBy->id,
             ]));
 
-            $this->auditChange($before, $after, $changedBy, $data['reason'] ?? 'Attendance updated');
+            $this->logChange(
+                $attendance,
+                $before,
+                $after,
+                $changedBy,
+                $data['reason'] ?? 'Attendance updated'
+            );
 
             return $attendance->fresh();
         });

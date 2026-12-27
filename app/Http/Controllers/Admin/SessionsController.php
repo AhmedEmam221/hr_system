@@ -191,14 +191,6 @@ class SessionsController extends Controller
             auth()->user()
         );
 
-        $this->attendanceService->logChange(
-            $attendance,
-            null,
-            ['status' => $validated['status'], 'reason' => $validated['reason'] ?? null],
-            auth()->user(),
-            'Initial attendance recorded'
-        );
-
         return back()->with('success', 'Attendance recorded successfully.');
     }
 
@@ -216,29 +208,10 @@ class SessionsController extends Controller
             return back()->withErrors(['reason' => 'A reason is required when correcting attendance.']);
         }
 
-        // Capture before state before updating
-        $before = [
-            'status' => $attendance->status,
-            'reason' => $attendance->reason,
-        ];
-
-        $attendance = $this->attendanceService->updateAttendance(
+        $this->attendanceService->updateAttendance(
             $attendance,
             $validated,
             auth()->user()
-        );
-
-        $after = [
-            'status' => $validated['status'] ?? $attendance->status,
-            'reason' => $validated['reason'] ?? $attendance->reason,
-        ];
-
-        $this->attendanceService->logChange(
-            $attendance,
-            $before,
-            $after,
-            auth()->user(),
-            $validated['reason']
         );
 
         return back()->with('success', 'Attendance updated successfully.');
