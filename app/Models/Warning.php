@@ -36,6 +36,17 @@ class Warning extends Model
         'issued_at',
     ];
 
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'issued_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     public function targetUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'target_user_id');

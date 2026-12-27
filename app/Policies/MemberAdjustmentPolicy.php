@@ -30,8 +30,13 @@ class MemberAdjustmentPolicy
         return $this->auth->canAccessTrack($authUser, $adjustment->track);
     }
 
-    public function create(User $authUser, MemberAdjustment $adjustment): bool
+    public function create(User $authUser, ?MemberAdjustment $adjustment = null): bool
     {
+        if ($adjustment === null) {
+            return $this->auth->isLeadership($authUser)
+                || $authUser->hasPermissionTo('manage_adjustments');
+        }
+
         return $this->auth->canManageAdjustments($authUser, $adjustment->track);
     }
 

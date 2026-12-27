@@ -31,8 +31,13 @@ class WarningRequestPolicy
         return $this->auth->canAccessTrack($authUser, $request->track);
     }
 
-    public function create(User $authUser, WarningRequest $request): bool
+    public function create(User $authUser, ?WarningRequest $request = null): bool
     {
+        if ($request === null) {
+            return $this->auth->isLeadership($authUser)
+                || $authUser->hasPermissionTo('submit_warning_request');
+        }
+
         return $this->auth->canSubmitDisciplinaryRequest($authUser, $request->track, 'warning');
     }
 

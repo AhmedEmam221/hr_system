@@ -44,6 +44,18 @@ class WarningRequest extends Model
         'warning_id',
     ];
 
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'submitted_at' => 'datetime',
+        'reviewed_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     public const STATUS_PENDING = 'pending';
     public const STATUS_UNDER_REVIEW = 'under_review';
     public const STATUS_NEEDS_INFORMATION = 'needs_information';

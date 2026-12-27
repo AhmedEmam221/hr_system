@@ -48,6 +48,20 @@ class TerminationRequest extends Model
         'effective_termination_date',
     ];
 
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'requested_effective_date' => 'date',
+        'submitted_at' => 'datetime',
+        'reviewed_at' => 'datetime',
+        'effective_termination_date' => 'date',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     public const STATUS_PENDING = 'pending';
     public const STATUS_UNDER_REVIEW = 'under_review';
     public const STATUS_NEEDS_INFORMATION = 'needs_information';
