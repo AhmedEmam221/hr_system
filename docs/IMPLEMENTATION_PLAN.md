@@ -101,8 +101,8 @@ Permissions (non-exhaustive): view_dashboard, manage_users, assign_roles, manage
 - **Phase 2 - Authorization:** Policies, track-level query scopes, user/track administration UI, role-based navigation, authorization tests per role. **DONE** — 37 tests total, all passing.
 - **Phase 3 - Attendance:** Sessions, attendance records, corrections + history, reports, tests. **DONE** — 19 tests total, all passing.
 - **Phase 4 - Adjustments & Disciplinary Workflows:** Bonuses/minuses, warning requests/records, termination requests + approval processing, audit history, workflow tests. **DONE** — 69 tests total, all passing.
-- **Phase 5 - Meetings & Notifications:** Meeting scheduling, attendees, reminders, approval notifications. **(Next)**
-- **Phase 6 - Dashboards & Reports:** Four role-tailored dashboards, search/filtering, exports, reports.
+- **Phase 5 - Meetings & Notifications:** Meeting scheduling, attendees, reminders, approval notifications. **DONE** — 83 tests total, all passing.
+- **Phase 6 - Dashboards & Reports:** Four role-tailored dashboards, search/filtering, exports, reports. **(Next)**
 - **Phase 7 - Finalization:** Security review, full test suite, migration verification, installation docs, deployment docs, backup/restore instructions.
 
 ## 8. Security Considerations
