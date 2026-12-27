@@ -32,9 +32,9 @@ class TerminationRequestPolicy
             || $this->auth->canAccessTrack($authUser, $request->track);
     }
 
-    public function create(User $authUser, TerminationRequest $request): bool
+    public function create(User $authUser, ?TerminationRequest $request = null): bool
     {
-        if ($request->track === null) {
+        if ($request === null || $request->track === null) {
             return $this->auth->isLeadership($authUser)
                 || $authUser->hasPermissionTo('submit_termination_request');
         }
