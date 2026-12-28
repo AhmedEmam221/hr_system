@@ -146,4 +146,21 @@ class Session extends Model
 
         return $summary;
     }
+
+    /**
+     * Get attendance count by status across all sessions (static query).
+     *
+     * @return array<string, int>
+     */
+    public static function attendanceSummaryStats(): array
+    {
+        $summary = [];
+        foreach (self::STATUSES as $status) {
+            $summary[$status] = self::join('attendances', 'sessions.id', '=', 'attendances.session_id')
+                ->where('attendances.status', $status)
+                ->count();
+        }
+
+        return $summary;
+    }
 }

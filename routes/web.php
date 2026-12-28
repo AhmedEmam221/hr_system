@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdjustmentsController;
 use App\Http\Controllers\Admin\AuditLogsController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MeetingsController;
 use App\Http\Controllers\Admin\SessionsController;
 use App\Http\Controllers\Admin\TerminationRequestsController;
@@ -47,8 +48,10 @@ Route::middleware(['auth', 'user.active'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/home', function () {
-        return view('home');
+        return redirect()->route('dashboard');
     })->name('home');
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // User administration
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
